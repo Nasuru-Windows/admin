@@ -88,7 +88,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="page-title">{v.id ? 'Edit Product' : 'New Product'}</h1>
-          <p className="page-subtitle">Product details power the public shop and both calculators.</p>
+          <p className="page-subtitle">Product details power the public shop and product pages.</p>
         </div>
         <div className="flex gap-2">
           <Link href="/products" className="btn btn-ghost">
@@ -115,7 +115,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                 className="input"
                 value={v.name}
                 onChange={(e) => set('name', e.target.value)}
-                placeholder="e.g. PVC/UV marble sheet"
+                placeholder="e.g. Aluminium casement window with burglary proof"
               />
             </div>
             <div>
@@ -127,7 +127,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                 maxLength={3000}
                 value={v.description}
                 onChange={(e) => set('description', e.target.value)}
-                placeholder="Describe the product, its finish, recommended uses, and care."
+                placeholder="Describe the window or door: how it opens, glass and frame options, where it works best."
               />
               <p className="mt-1 text-xs text-brand-muted">{v.description.length}/3000 characters</p>
             </div>
@@ -141,25 +141,25 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                   className="input"
                   value={v.size}
                   onChange={(e) => set('size', e.target.value)}
-                  placeholder="e.g. 4ft x 8ft"
+                  placeholder="e.g. 1200mm x 1200mm, or Made to size"
                 />
               </div>
               <div>
-                <label className="label" htmlFor="product-kind">Calculator item type</label>
+                <label className="label" htmlFor="product-kind">Storage type (leave as Standard)</label>
                 <select
                   id="product-kind"
                   className="input"
                   value={v.kind}
                   onChange={(e) => set('kind', e.target.value as ProductFormValues['kind'])}
                 >
-                  <option value="sheet">Sheet or board</option>
-                  <option value="strip">Upright strip panel</option>
-                  <option value="roll">Roll</option>
+                  <option value="sheet">Standard</option>
+                  <option value="strip">Legacy: strip</option>
+                  <option value="roll">Legacy: roll</option>
                 </select>
               </div>
             </div>
             <p className="-mt-2 text-xs text-brand-muted">
-              Width and length below are the real dimensions in metres used by the calculator.
+              Width and height of the size shown, in metres (use 1 and 1 for made-to-size items). The shop groups products into windows, doors, glass systems and nets from the product name.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -177,7 +177,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
               </div>
               <div>
                 <label className="label" htmlFor="product-length">
-                  {v.kind === 'roll' ? 'Roll length (m)' : 'Length (m)'}
+                  Height (m)
                 </label>
                 <input
                   id="product-length"
@@ -193,7 +193,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="label" htmlFor="product-price">Price in naira</label>
+                <label className="label" htmlFor="product-price">Guide price from (naira)</label>
                 <input
                   id="product-price"
                   type="number"
@@ -214,13 +214,13 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                   className="input"
                   value={v.unitName}
                   onChange={(e) => set('unitName', e.target.value)}
-                  placeholder="sheet, board, panel, roll"
+                  placeholder="window, door, m², project"
                 />
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="label" htmlFor="product-thickness">Thickness (mm)</label>
+                <label className="label" htmlFor="product-thickness">Glass thickness (mm)</label>
                 <input
                   id="product-thickness"
                   type="number"
@@ -233,14 +233,14 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                 />
               </div>
               <div>
-                <label className="label" htmlFor="product-material">Material</label>
+                <label className="label" htmlFor="product-material">Frame / material</label>
                 <input
                   id="product-material"
                   maxLength={100}
                   className="input"
                   value={v.material ?? ''}
                   onChange={(e) => set('material', e.target.value || null)}
-                  placeholder="e.g. PVC, WPC"
+                  placeholder="e.g. Powder-coated aluminium"
                 />
               </div>
               <div>
@@ -292,7 +292,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                       onChange={(event) => set('specifications', v.specifications.map((item, itemIndex) => (
                         itemIndex === index ? { ...item, name: event.target.value } : item
                       )))}
-                      placeholder="Name, e.g. Finish"
+                      placeholder="Name, e.g. Glazing"
                     />
                     <input
                       className="input"
@@ -302,7 +302,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
                       onChange={(event) => set('specifications', v.specifications.map((item, itemIndex) => (
                         itemIndex === index ? { ...item, value: event.target.value } : item
                       )))}
-                      placeholder="Value, e.g. Gloss"
+                      placeholder="Value, e.g. Reflective glass"
                     />
                     <button
                       type="button"
@@ -364,7 +364,7 @@ export default function ProductForm({ initial }: { initial: ProductFormValues })
           <section className="card space-y-4">
             <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-brand-ink">
               <input type="checkbox" checked={v.active} onChange={(e) => set('active', e.target.checked)} />
-              Show in public shop and calculators
+              Show in public shop
             </label>
             <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-brand-ink">
               <input type="checkbox" checked={v.featured} onChange={(e) => set('featured', e.target.checked)} />

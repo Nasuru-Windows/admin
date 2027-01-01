@@ -1149,15 +1149,15 @@ export default function BillingDocumentEditor({
                   onChange={(event) => setQuickProduct((previous) => ({ ...previous, size: event.target.value }))} />
               </div>
               <div>
-                <label htmlFor="quick-product-kind" className="label">Product type *</label>
+                <label htmlFor="quick-product-kind" className="label">Storage type *</label>
                 <select id="quick-product-kind" className="input" value={quickProduct.kind}
                   onChange={(event) => setQuickProduct((previous) => ({
                     ...previous,
                     kind: event.target.value as AdminProduct['kind'],
                   }))}>
-                  <option value="sheet">Sheet</option>
-                  <option value="strip">Strip / panel</option>
-                  <option value="roll">Roll</option>
+                  <option value="sheet">Standard</option>
+                  <option value="strip">Legacy: strip</option>
+                  <option value="roll">Legacy: roll</option>
                 </select>
               </div>
               <div>
