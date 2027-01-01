@@ -112,7 +112,7 @@ export default function ArticleForm({ initial }: { initial: ArticleFormValues })
                 className="input"
                 value={v.title}
                 onChange={(e) => set('title', e.target.value)}
-                placeholder="e.g. 10 Wallpaper Ideas to Transform a Small Living Room"
+                placeholder="e.g. Casement Window Prices in Nigeria (2026)"
               />
             </div>
             <div>
@@ -223,7 +223,7 @@ export default function ArticleForm({ initial }: { initial: ArticleFormValues })
                 className="input"
                 value={keywordsText}
                 onChange={(e) => setKeywordsText(e.target.value)}
-                placeholder="interior decor, wallpaper, curtains, wall panels"
+                placeholder="aluminium windows, casement window price, sliding window"
               />
             </div>
           </div>
