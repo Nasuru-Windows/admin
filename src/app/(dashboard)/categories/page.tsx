@@ -69,7 +69,7 @@ export default function CategoriesPage() {
     <div>
       <div className="mb-6">
         <h1 className="page-title">Categories</h1>
-        <p className="page-subtitle">Group your articles by topic — used for filtering on the website.</p>
+        <p className="page-subtitle">Group your articles by topic, used for filtering on the website.</p>
       </div>
 
       {error && <p className="mb-4 text-sm text-red-600">{error}</p>}

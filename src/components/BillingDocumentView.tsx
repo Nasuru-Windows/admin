@@ -332,8 +332,8 @@ export default function BillingDocumentView({ id }: { id: string }) {
                   <tr key={entry.id}>
                     <td>{entry.paymentDate}</td>
                     <td>{entry.method}</td>
-                    <td>{entry.reference || '—'}</td>
-                    <td>{entry.note || '—'}</td>
+                    <td>{entry.reference || '-'}</td>
+                    <td>{entry.note || '-'}</td>
                     <td className="font-semibold">₦{entry.amount.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                   </tr>
                 ))}

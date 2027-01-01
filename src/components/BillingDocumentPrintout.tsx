@@ -5,7 +5,7 @@ function formatNaira(value: number): string {
 }
 
 function formatDate(value: string | null): string {
-  if (!value) return '—';
+  if (!value) return '-';
   return new Date(`${value}T12:00:00`).toLocaleDateString('en-NG', {
     day: 'numeric',
     month: 'long',
@@ -200,7 +200,7 @@ export default function BillingDocumentPrintout({ document }: { document: Billin
                 <tr key={payment.id} className="break-inside-avoid border-b border-slate-100">
                   <td className="py-2 pr-3">{formatDate(payment.paymentDate)}</td>
                   <td className="px-2 py-2">{payment.method}</td>
-                  <td className="px-2 py-2">{payment.reference || '—'}</td>
+                  <td className="px-2 py-2">{payment.reference || '-'}</td>
                   <td className="py-2 pl-2 text-right tabular-nums">{formatNaira(payment.amount)}</td>
                 </tr>
               ))}

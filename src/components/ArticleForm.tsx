@@ -179,7 +179,7 @@ export default function ArticleForm({ initial }: { initial: ArticleFormValues })
             </div>
             {categories.length === 0 ? (
               <p className="text-sm text-brand-muted">
-                No categories yet — <Link href="/categories" className="text-brand-primary underline">create one</Link>.
+                No categories yet. <Link href="/categories" className="text-brand-primary underline">create one</Link>.
               </p>
             ) : (
               <div className="max-h-44 space-y-2 overflow-y-auto">

@@ -243,7 +243,7 @@ function productOptionLabel(product: AdminProduct): string {
   const price = product.price === null
     ? 'Price not set'
     : `${money(product.price)} / ${product.unitName}`;
-  return `${product.name}${specifications.length ? ` — ${specifications.join(' · ')}` : ''} — ${price}`;
+  return `${product.name}${specifications.length ? ` (${specifications.join(' · ')})` : ''}: ${price}`;
 }
 
 function money(value: number): string {

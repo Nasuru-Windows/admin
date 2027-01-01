@@ -75,7 +75,7 @@ const STATUS_COLORS = {
 };
 
 function formatRelativeTime(dateStr: string | null): string {
-  if (!dateStr) return '—';
+  if (!dateStr) return '-';
   const diff = Date.now() - new Date(dateStr).getTime();
   const minutes = Math.floor(diff / 60000);
   if (minutes < 1) return 'Just now';
@@ -635,7 +635,7 @@ export default function WebhooksPage() {
                                 HTTP {delivery.response_status}
                               </span>
                             ) : (
-                              <span className="text-sm text-gray-400">—</span>
+                              <span className="text-sm text-gray-400">-</span>
                             )}
                           </td>
                           <td className="py-3 px-4 text-sm text-gray-500">

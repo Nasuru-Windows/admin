@@ -24,7 +24,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  // Session expired / invalid — drop the token and bounce to login.
+  // Session expired / invalid: drop the token and bounce to login.
   if (res.status === 401) {
     clearToken();
     if (typeof window !== 'undefined') window.location.href = '/login';

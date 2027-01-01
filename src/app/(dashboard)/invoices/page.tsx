@@ -15,7 +15,7 @@ function formatNaira(value: number): string {
 }
 
 function formatDate(value: string | null): string {
-  if (!value) return '—';
+  if (!value) return '-';
   return new Date(`${value}T12:00:00`).toLocaleDateString('en-NG', {
     day: 'numeric',
     month: 'short',

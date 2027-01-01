@@ -68,7 +68,7 @@ export default function DashboardPage() {
                 <Icon size={22} />
               </div>
               <div>
-                <div className="text-2xl font-bold text-brand-ink">{stats ? stats[c.key] : '—'}</div>
+                <div className="text-2xl font-bold text-brand-ink">{stats ? stats[c.key] : '-'}</div>
                 <div className="text-xs font-medium text-brand-muted">{c.label}</div>
               </div>
             </div>
